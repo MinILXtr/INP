@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINTS</title>
+    <meta name="description"
+        content="Experience the power of a premium red and black themed landing page with modern aesthetics.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">INP MINTS</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li class="player-item">
+                <div class="music-player">
+                    <button id="music-toggle" class="music-btn">
+                        <span class="icon">♪</span>
+                        <span id="status-text" class="status">OFF</span>
+                    </button>
+                    <div class="progress-wrapper">
+                        <div class="progress-container" id="progress-container">
+                            <div class="progress-bar" id="progress-bar"></div>
+                        </div>
+                    </div>
+                    <div class="volume-wrapper">
+                        <span class="vol-icon">V</span>
+                        <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.01" value="1">
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Hidden Audio Element -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="audio.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <img src="inplogo-removebg-preview.png" alt="INP MINTS Logo" class="hero-logo">
+        <h1>Victory belongs to those <span>who never back down.</span></h1>
+    </header>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="feature-card">
+            <img src="a2140134-a4d6-477c-ac23-ae9d2e8a24c5.jpg" alt="Feature 1" class="feature-img">
+        </div>
+        <div class="feature-card">
+            <img src="4682d0a2-8d17-47da-9917-22979e850afe.jpg" alt="Feature 2" class="feature-img">
+        </div>
+        <div class="feature-card">
+            <img src="dd9824ac-6d8c-4b20-b00f-41c1e9d3b1a8.jpg" alt="Feature 3" class="feature-img">
+        </div>
+    </section>
+
+    <footer
+        style="padding: 2rem; text-align: center; color: var(--text-gray); border-top: 1px solid var(--glass-border);">
+        <p>since 2025-2026</p>
+    </footer>
+
+    <!-- Background Music Script -->
+    <script>
+        const audio = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-toggle');
+        const statusText = document.getElementById('status-text');
+        const progressBar = document.getElementById('progress-bar');
+        const progressContainer = document.getElementById('progress-container');
+        const volumeSlider = document.getElementById('volume-slider');
+
+        let isPlaying = false;
+
+        // Toggle Play/Pause
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+                statusText.innerText = 'OFF';
+                musicBtn.classList.remove('playing');
+            } else {
+                audio.play().catch(e => console.log("Autoplay blocked. User needs to interact first."));
+                statusText.innerText = 'ON';
+                musicBtn.classList.add('playing');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        musicBtn.addEventListener('click', toggleMusic);
+
+        // Update Progress Bar
+        audio.addEventListener('timeupdate', () => {
+            const { duration, currentTime } = audio;
+            const progressPercent = (currentTime / duration) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+        });
+
+        // Set Progress on click
+        progressContainer.addEventListener('click', (e) => {
+            const width = progressContainer.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audio.duration;
+            if (duration) {
+                audio.currentTime = (clickX / width) * duration;
+            }
+        });
+
+        // Volume Control
+        volumeSlider.addEventListener('input', (e) => {
+            audio.volume = e.target.value;
+        });
+
+        // Attempt autoplay on first click anywhere if browser blocks initial load
+        window.addEventListener('click', () => {
+            // Logic for autoplay if needed
+        }, { once: true });
+    </script>
+</body>
+
+</html>
